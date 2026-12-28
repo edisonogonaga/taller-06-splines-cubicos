@@ -118,15 +118,18 @@ if __name__ == "__main__":
     print(f"Error máximo en [24, 696]:  {err_interior:.3g} m ({err_interior:.6f})")
 
     # Gráfica 2: Error absoluto en los 30 días
+    dias = t / 24.0
     plt.figure(figsize=(10, 4.8))
-    plt.semilogy(t, error_marea, linewidth=1.0, label=r"$|h(t) - S(t)|$")
-    plt.axvline(24, color="gray", linestyle="--", alpha=0.6, label="t = 24 h y t = 696 h")
-    plt.axvline(696, color="gray", linestyle="--", alpha=0.6)
+    plt.semilogy(dias, error_marea, linewidth=0.9, label=r"$|h(t) - S(t)|$")
+    plt.axvline(1, color="red", linestyle="--", alpha=0.7, label="Día 1 y Día 29 (límites del interior)")
+    plt.axvline(29, color="red", linestyle="--", alpha=0.7)
+    plt.xlim(0, 30)
+    plt.ylim(1e-6, 5e-2)
     plt.title("Gráfica 2: Error absoluto del spline natural en los 30 días")
-    plt.xlabel("Tiempo $t$ (horas)")
+    plt.xlabel("Tiempo (días)")
     plt.ylabel("Error absoluto $|h(t) - S(t)|$ (m)")
     plt.grid(True, which="both", alpha=0.3)
-    plt.legend()
+    plt.legend(loc="upper center")
     plt.tight_layout()
 
     ruta_grafica = os.path.join(os.path.dirname(os.path.abspath(__file__)), "grafica_2.png")
